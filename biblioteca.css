@@ -5,3 +5,9 @@
 @media(max-width:800px){.content{padding:28px 16px}.intro{flex-direction:row;align-items:center}.intro h1{font-size:37px}.intro .primary{white-space:nowrap;padding:12px}.overview{min-height:92px}.overview-info{gap:10px}.overview-info small{display:none}.selection-bar{gap:9px}.selection-bar #selectedCount{margin-right:0}.sort-label{width:100%;justify-content:space-between}.sort-label select{max-width:none;flex:1}.book-row{grid-template-columns:24px minmax(0,1fr) 84px;gap:10px}.book-row .author{display:block;grid-column:2;grid-row:2;font-size:14px}.book-row .date{display:none}.book-row .actions{grid-column:3;grid-row:1 / span 2}.book-check{grid-row:1 / span 2}.book-name{grid-column:2}.table-head{display:none}}
 @media(max-width:420px){.overview-icon{display:none}.overview{padding:16px}.intro h1{font-size:32px}.primary{font-size:14px}.selection-bar .secondary,.selection-bar .danger{flex:1}.connections{gap:4px}.connection{padding:9px}}
 
+/* Acceso al archivo desde cada libro. */
+.table-head,.book-row{grid-template-columns:24px minmax(180px,1.8fr) minmax(110px,1fr) 130px 184px}
+.download-link{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 10px;border-radius:6px;background:#edf2ff;color:#315ed3;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.download-link:hover{background:#dce7ff}.download-link:focus-visible{outline:2px solid #315ed3;outline-offset:2px}
+@media(max-width:800px){.book-row{grid-template-columns:24px minmax(0,1fr) 84px}.book-row .actions{grid-column:2 / 4;grid-row:3;justify-content:start;padding-top:3px}.book-check{grid-row:1 / span 2}}
+

@@ -52,6 +52,10 @@ function parseXml(text) { const doc = new DOMParser().parseFromString(text, 'app
 function entries(doc) { return Array.from(doc.documentElement.children).filter(e => e.namespaceURI === atom && e.localName === 'entry'); }
 function child(node, name) { return Array.from(node.children).find(e => e.namespaceURI === atom && e.localName === name); }
 function bookData(entry) { const link = Array.from(entry.children).find(e => e.localName === 'link' && e.getAttribute('rel') === acquire); return {id: child(entry, 'id')?.textContent || '', title: child(entry, 'title')?.textContent || 'Sin título', author: child(child(entry,'author') || entry,'name')?.textContent || 'Autor desconocido', date: child(entry,'updated')?.textContent || '', link: link?.getAttribute('href') || ''}; }
+function safeDownloadUrl(value) {
+    try { const url = new URL(value); return url.protocol === 'https:' ? url.href : null; }
+    catch (_) { return null; }
+}
 async function request(url, options = {}) { const response = await fetch(url, options); if (!response.ok) { let message = ''; try { const data = await response.json(); message = data.error?.message || data.message || ''; } catch (_) {} throw Error(`Error ${response.status}${message ? ': ' + message : ''}`); } return response.status === 204 ? null : response.json(); }
 function ghHeaders() { return {Accept:'application/vnd.github+json', ...(githubToken ? {Authorization:`Bearer ${githubToken}`} : {})}; }
 async function loadCatalog() { const json = await request(api + '?t=' + Date.now(), {headers:ghHeaders(),cache:'no-store'}); catalog = {sha:json.sha, doc:parseXml(decode64(json.content))}; render(); }
@@ -93,6 +97,13 @@ function render() {
         const actions=document.createElement('div');actions.className='actions';
         const edit=document.createElement('button');edit.textContent='✎';edit.title='Editar datos del catálogo';edit.setAttribute('aria-label','Editar '+b.title);edit.disabled=busy;edit.onclick=()=>openEdit(b);
         const del=document.createElement('button');del.textContent='×';del.title='Eliminar libro';del.setAttribute('aria-label','Eliminar '+b.title);del.disabled=busy;del.onclick=()=>removeBook(b);
+        const url=safeDownloadUrl(b.link);
+        if(url) {
+            const download=document.createElement('a');download.className='download-link';download.href=url;
+            download.target='_blank';download.rel='noopener noreferrer';download.textContent='Descargar';
+            download.setAttribute('aria-label','Descargar '+b.title);download.title='Descargar EPUB';
+            actions.append(download);
+        }
         actions.append(edit,del);row.append(check,name,author,date,actions);container.append(row);
     }
     updateSelection();
