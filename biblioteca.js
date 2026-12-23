@@ -100,7 +100,8 @@ function render() {
         const url=safeDownloadUrl(b.link);
         if(url) {
             const download=document.createElement('a');download.className='download-link';download.href=url;
-            download.target='_blank';download.rel='noopener noreferrer';download.textContent='Descargar';
+            download.target='_blank';download.rel='noopener noreferrer';
+            download.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>';
             download.setAttribute('aria-label','Descargar '+b.title);download.title='Descargar EPUB';
             actions.append(download);
         }
